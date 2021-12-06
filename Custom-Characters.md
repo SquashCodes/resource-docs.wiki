@@ -16,7 +16,7 @@
 - resetCharacter --> `Deleta o personagem de um jogador da database`
 - loadClothesNearest --> `Carrega as roupas de um jogador para as pessoas próximas`
 
-## newClotheChest
+### newClotheChest
 **Syntax**
 ```lua
 exports['sqh_custom']:newClotheChest('account / data' accountPlayer, 'string' bodyPart, 'string' clotheType, 'string' or 'number' clotheTexture, 'string' clotheName)
