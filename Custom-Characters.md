@@ -1,4 +1,4 @@
-### Links
+# Links
 - [newClotheChest](#newClotheChest) --> `Adiciona uma roupa ao baú do jogador`
 - [takeClotheChest](#takeClotheChest) --> `Remove uma roupa do baú do jogador`
 - [createChest](#createChest) --> `Cria um baú/armário de roupas para um jogador`
@@ -16,7 +16,7 @@
 - resetCharacter --> `Deleta o personagem de um jogador da database`
 - loadClothesNearest --> `Carrega as roupas de um jogador para as pessoas próximas`
 
-### newClotheChest
+## newClotheChest
 **Syntax**
 ```lua
 exports['sqh_custom']:newClotheChest('account / data' accountPlayer, 'string' bodyPart, 'string' clotheType, 'string' or 'number' clotheTexture, 'string' clotheName)
