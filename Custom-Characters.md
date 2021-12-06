@@ -16,10 +16,39 @@
 - resetCharacter --> `Deleta o personagem de um jogador da database`
 - loadClothesNearest --> `Carrega as roupas de um jogador para as pessoas próximas`
 
-### newClotheChest
+## newClotheChest
 **Syntax**
 ```lua
-exports['sqh_custom']:newClotheChest(accountPlayer, bodyPart, clotheType, clotheTexture, clotheName)  -- (accountPlayer: tipo da conta que está salvando na DB, parte do corpo, textura, nome da roupa)
+exports['sqh_custom']:newClotheChest('account / data' accountPlayer, 'string' bodyPart, 'string' clotheType, 'string' or 'number' clotheTexture, 'string' clotheName)
+```
+**Required arguments**
+- _**accountPlayer:**_ Conta do jogador (game account, elementData, external, etc)
+- _**bodyPart:**_ Parte do corpo
+- _**clotheType:**_ Nome da roupa nas pastas de texturas
+- _**clotheTexture:**_ Textura da roupa (nome do arquivo png / jpg / sha256 na pasta da textura)
+- _**clotheName:**_  Nome da roupa
+
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que permite o jogador adicionar uma roupa ao baú de algúem
+```lua
+addCommandHandler( 'addChest', -- Exemplo: /addChest dutra torso camisa.padrao 10.sha256 T-SHIRT Squash Codes
+    function(player, _, accountPlayer, bodyPart, clotheType, clotheTexture, ...)
+        local clotheName = table.concat({...}, " ")
+        if (accountPlayer and bodyPart and clotheType and clotheTexture and clotheName) then
+            local chest = exports['sqh_custom']:newClotheChest(accountPlayer, bodyPart, clotheType, clotheTexture, clotheName)
+            if (chest) then
+                outputChatBox('Roupa adicionada ao baú com sucesso!', player, 136, 201, 115)
+            else
+                outputChatBox('Não foi possível adicionar a roupa ao baú!', player, 201, 73, 73)
+            end
+        else
+            outputChatBox('Não foi possível adicionar a roupa ao baú!', player, 201, 73, 73)
+        end
+    end
+)
 ```
 
 ### takeClotheChest
