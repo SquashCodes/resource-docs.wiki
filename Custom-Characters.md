@@ -1,11 +1,11 @@
 ### Funções
 - [newClotheChest](#newClotheChest) --> `Adiciona uma roupa ao baú do jogador`
-- takeClotheChest --> `Remove uma roupa do baú do jogador`
-- createChest --> `Cria um baú/armário de roupas para um jogador`
-- deleteChest --> `Deleta um baú/armário de roupas de um jogador`
-- changeToneElement --> `Altera o tom de pele de um jogador`
-- loadClothesPlayer --> `Carrega todas as roupas do jogador`
-- takeClothesCorp --> `Remove as fardas de corporação do jogador`
+- [takeClotheChest](#takeClotheChest) --> `Remove uma roupa do baú do jogador`
+- [createChest](#createChest) --> `Cria um baú/armário de roupas para um jogador`
+- [deleteChest](#deleteChest) --> `Deleta um baú/armário de roupas de um jogador`
+- [changeToneElement](#changeToneElement) --> `Altera o tom de pele de um jogador`
+- [loadClothesPlayer](#loadClothesPlayer) --> `Carrega todas as roupas do jogador`
+- [takeClothesCorp](#takeClothesCorp) --> `Remove as fardas de corporação do jogador`
 - returnGender --> `Retorna o gênero do jogador`
 - loadClothePlayer --> `Carrega uma roupa específica do jogador`
 - changeClothesElement --> `Altera/seta/remove a roupa de um jogador`
