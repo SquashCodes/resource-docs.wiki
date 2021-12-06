@@ -1,4 +1,4 @@
-### Funções
+### Links
 - [newClotheChest](#newClotheChest) --> `Adiciona uma roupa ao baú do jogador`
 - [takeClotheChest](#takeClotheChest) --> `Remove uma roupa do baú do jogador`
 - [createChest](#createChest) --> `Cria um baú/armário de roupas para um jogador`
