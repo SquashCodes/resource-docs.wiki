@@ -1,22 +1,11 @@
 # Links
 - [changeClothesElement](#changeClothesElement) --> 'Altera/seta/remove a roupa de um jogador`
 - [setSkinTone](#setSkinTone) --> `Altera o tom de pele de um jogador`
-
-- [takeClotheChest](#takeClotheChest) --> `Remove uma roupa do baú do jogador`
-- [createChest](#createChest) --> `Cria um baú/armário de roupas para um jogador`
-- [deleteChest](#deleteChest) --> `Deleta um baú/armário de roupas de um jogador`
-- [changeToneElement](#changeToneElement) --> `Altera o tom de pele de um jogador`
-- [loadClothesPlayer](#loadClothesPlayer) --> `Carrega todas as roupas do jogador`
-- [takeClothesCorp](#takeClothesCorp) --> `Remove as fardas de corporação do jogador`
-- returnGender --> `Retorna o gênero do jogador`
-- loadClothePlayer --> `Carrega uma roupa específica do jogador`
-- changeClothesElement --> `Altera/seta/remove a roupa de um jogador`
-- haveChest --> `Verifica se o jogador tem um baú`
-- isClotheChest --> `Verifica se uma roupa está no bau do jogador`
-- showCreatePerson --> `Abre o painel de criação de personagem caso o player não tenha uma conta`
-- unloadAllClothes --> `Tira todas as roupas do jogador`
-- resetCharacter --> `Deleta o personagem de um jogador da database`
-- loadClothesNearest --> `Carrega as roupas de um jogador para as pessoas próximas`
+- [getPlayerGender](#getPlayerGender) --> `Retorna o gênero de um jogador`
+- [takeClothesPlayer](#takeClothesPlayer) --> `Retira todas as roupas do jogador (somente do corpo, não retira da DB!)`
+- [updateTypeSelected](#updateTypeSelected) --> `Troca o tipo de roupas escolhida entre corp ou roupas normais`
+- [resetCharacter](#resetCharacter) --> `Reseta a conta de um jogador para ele criar um novo personagem`
+- [loadClothesElement](#loadClothesElement) --> `Carrega todas as roupas do jogador`
 
 ## changeClothesElement
 **Syntax**
@@ -66,7 +55,7 @@ exports['sqh_custom']:setSkinTone('table' infos)
 ```css
 [CLIENT-SIDE]
 ```
-O exemplo abaixo cria um comando que permite o jogador definir uma roupa nele mesmo
+O exemplo abaixo cria um comando que permite o jogador definir um tom de pele nele mesmo
 ```lua
 
 addCommandHandler( 'skintone', -- Exemplo: /skintone whi male
@@ -81,32 +70,167 @@ addCommandHandler( 'skintone', -- Exemplo: /skintone whi male
 )
 ```
 
-### createChest
+### getPlayerGender
 **Syntax**
 ```lua
-exports['sqh_custom']:createChest(accountPlayer, posX, posY, posZ) -- (accountPlayer: tipo da conta que está salvando na DB, posição do marker X, Y e Z)
+exports['sqh_custom']:getPlayerGender('ped' theElement)
+```
+**Required arguments**
+-  _**theElement:**_ O jogador que você quer obter o gênero
+
+**Returns**
+- Retorna o gênero do jogador caso o jogador já tenha um personagem, caso contrário irá retornar false
+
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que permite o jogador possa ver seu próprio gênero
+```lua
+addCommandHandler( 'gender', -- Exemplo: /gender
+    function(player, _)
+        if (player) then
+            local genderPlayer = exports['sqh_custom']:getPlayerGender(player)
+            outputChatBox('Seu gênero é: '..genderPlayer, player, 136, 201, 115)
+        else
+            outputChatBox('Não foi possível retornar seu gênero! (parâmetro incorreto)', player, 201, 73, 73)
+        end
+    end
+)
 ```
 
-### deleteChest
+### takeClothesPlayer
 **Syntax**
 ```lua
-exports['sqh_custom']:deleteChest(accountPlayer) -- (accountPlayer: tipo da conta que está salvando na DB)
+exports['sqh_custom']:takeClothesPlayer('ped' theElement, 'string' gender)
+```
+**Required arguments**
+-  _**theElement:**_ O jogador que você quer retirar as roupas
+-  _**gender:**_ O gênero do jogador
+
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que retira as próprias roupas
+```lua
+addCommandHandler( 'takeclothes', -- Exemplo: /takeclothes male
+    function(player, _, gender)
+        if (player and gender) then
+            exports['sqh_custom']:takeClothesPlayer(player, gender)
+            outputChatBox('Você retirou suas roupas!', player, 136, 201, 115)
+        else
+            outputChatBox('Não foi possível retirar suas roupas! (parâmetro incorreto)', player, 201, 73, 73)
+        end
+    end
+)
 ```
 
-### changeToneElement
+### updateTypeSelected
 **Syntax**
 ```lua
-exports['sqh_custom']:changeToneElement(element, gender, toneColor) -- (elemento player, gênero (male ou female), skintone (whi, pak, chi, bla, ara, lat))
+exports['sqh_custom']:updateTypeSelected('ped' theElement, 'string' typeSelect)
+```
+**Required arguments**
+-  _**theElement:**_ O jogador que você quer atualizar o tipo de roupa 
+-  _**typeSelect:**_ O tipo para qual você quer mudar as roupas do player ('corp' ou 'default')
+
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que troca as roupas do jogador para as roupas de corp
+```lua
+addCommandHandler( 'update', -- Exemplo: /update corp
+    function(player, _, typeUpdate)
+        if (player and typeUpdate) then
+            exports['sqh_custom']:updateTypeSelected(player, typeUpdate)
+            outputChatBox('Você atualizou o tipo para: '..typeUpdate, player, 136, 201, 115)
+        else
+            outputChatBox('Não foi possível atualizar! (parâmetro incorreto)', player, 201, 73, 73)
+        end
+    end
+)
 ```
 
-### loadClothesPlayer 
+### resetCharacter
 **Syntax**
 ```lua
-exports['sqh_custom']:loadClothePlayer(element, bodyPart, clotheTexture) -- element é player, clotheTexture não é obrigatorio (clotheTexture só no caso se o bodypart for faceshared))
+exports['sqh_custom']:resetCharacter('ped' theElement)
+```
+**Required arguments**
+-  _**theElement:**_ O jogador que você quer resetar a conta
+
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que reseta a conta do jogador
+```lua
+addCommandHandler( 'reset', -- Exemplo: /reset
+    function(player, _)
+        if (player) then
+            exports['sqh_custom']:resetCharacter(player)
+            outputChatBox('Você resetou sua conta', player, 136, 201, 115)
+        else
+            outputChatBox('Não foi possível resetar! (parâmetro incorreto)', player, 201, 73, 73)
+        end
+    end
+)
 ```
 
-### takeClothesCorp 
+### showCreatePerson
 **Syntax**
 ```lua
-exports['sqh_custom']:takeClothesCorp(element) -- (elemento Player)
+exports['sqh_custom']:showCreatePerson('ped' theElement)
+```
+**Required arguments**
+-  _**theElement:**_ O jogador que você quer abrir o painel de criação ou carregar o personagem
+
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que irá abrir o painel de criação ou carregar as roupas caso já tenha criado
+```lua
+addCommandHandler( 'showcreate', -- Exemplo: /showcreate
+    function(player, _)
+        if (player) then
+            exports['sqh_custom']:showCreatePerson(player)
+            outputChatBox('Você chamou o create', player, 136, 201, 115)
+        else
+            outputChatBox('Não foi possível chamar a função! (parâmetro incorreto)', player, 201, 73, 73)
+        end
+    end
+)
+```
+
+### loadClothesElement
+**Syntax**
+```lua
+exports['sqh_custom']:showCreatePerson('ped' theElement, 'element or table' forPlayer, forceTypeModel)
+```
+**Required arguments**
+-  _**theElement:**_ O jogador que você quer carregar as roupas
+-  _**forPlayer:**_ O jogador que irá ver as roupas do player que está sendo carregado
+
+**Optional arguments**
+-  _**forceTypeModel:**_ Caso você queira carregar uma roupa especifica como de ('corp' ou 'default')
+
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que irá carregar minhas roupas para mim mesmo
+```lua
+addCommandHandler( 'loadclothes', -- Exemplo: /loadclothes
+    function(player, _)
+        if (player) then
+            exports['sqh_custom']:loadClothesElement(player, player)
+            outputChatBox('Você carregou as roupas do player', player, 136, 201, 115)
+        else
+            outputChatBox('Não foi possível chamar a função! (parâmetro incorreto)', player, 201, 73, 73)
+        end
+    end
+)
 ```
