@@ -24,33 +24,28 @@
 exports['sqh_custom']:changeClothesElement('ped' theElement, 'element or table' forPlayer, 'table' infos)
 ```
 **Required arguments**
-- _**theElement:**_ Elemento que você irá setar a roupa (player)
-- _**forPlayer:**_ Quem irá ver as roupas desse elemento
-- _**table:**_ Uma tabela que necessita dos seguintes índices:
--    > **typeModel:** O tipo de roupa que você está mudando ('corp' ou 'default')
--    > **bodyPart:**  A parte do corpo que a roupa irá ser colocada ('torso', 'legs', 'head', 'feet'...)
--    > **clotheType** O tipo da roupa que será colocada, ('camisa.padrao')
--    > **clotheTexture** A textura da roupa que será colocada, ('1.png')
--    > **gender** O gênero do jogador, ('male' or 'female')
+-  _**theElement:**_ Elemento que você irá setar a roupa (player)
+-  _**forPlayer:**_ Quem irá ver as roupas desse elemento
+-  _**table:**_ Uma tabela que necessita dos seguintes índices:
+    - **typeModel:** O tipo de roupa que você está mudando ('corp' ou 'default')
+    - **bodyPart:**  A parte do corpo que a roupa irá ser colocada ('torso', 'legs', 'head', 'feet'...)
+    - **clotheType** O tipo da roupa que será colocada, ('camisa.padrao')
+    - **clotheTexture** A textura da roupa que será colocada, ('1.png')
+    - **gender** O gênero do jogador, ('male' or 'female')
 
 **Example**
 ```css
 [SERVER-SIDE]
 ```
-O exemplo abaixo cria um comando que permite o jogador adicionar uma roupa ao baú de algúem
+O exemplo abaixo cria um comando que permite o jogador definir uma roupa nele mesmo
 ```lua
-addCommandHandler( 'addChest', -- Exemplo: /addChest dutra torso camisa.padrao 10.sha256 T-SHIRT Squash Codes
-    function(player, _, accountPlayer, bodyPart, clotheType, clotheTexture, ...)
-        local clotheName = table.concat({...}, " ")
-        if (accountPlayer and bodyPart and clotheType and clotheTexture and clotheName) then
-            local chest = exports['sqh_custom']:newClotheChest(accountPlayer, bodyPart, clotheType, clotheTexture, clotheName)
-            if (chest) then
-                outputChatBox('Roupa adicionada ao baú com sucesso!', player, 136, 201, 115)
-            else
-                outputChatBox('Não foi possível adicionar a roupa ao baú!', player, 201, 73, 73)
-            end
+addCommandHandler( 'clothe', -- Exemplo: /clothe default torso camisa.padrao 10.png male
+    function(player, _, typeModel, bodyPart, clotheType, clotheTexture,gender)
+        if (bodyPart and clotheType and clotheTexture and clotheName) then
+            exports['sqh_custom']:changeClothesElement(player, player, {typeModel = typeModel, bodyPart = bodyPart, clotheType = clotheType, clotheTexture = clotheTexture, gender = gender})
+            outputChatBox('Roupa colocada com sucesso!', player, 136, 201, 115)
         else
-            outputChatBox('Não foi possível adicionar a roupa ao baú!', player, 201, 73, 73)
+            outputChatBox('Não foi possível adicionar a roupa! (parâmetro incorreto)', player, 201, 73, 73)
         end
     end
 )
