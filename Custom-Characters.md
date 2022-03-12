@@ -30,7 +30,7 @@ O exemplo abaixo cria um comando que permite o jogador definir uma roupa nele me
 ```lua
 addCommandHandler( 'clothe', -- Exemplo: /clothe default torso camisa.padrao 10.png male
     function(player, _, typeModel, bodyPart, clotheType, clotheTexture,gender)
-        if (bodyPart and clotheType and clotheTexture) then
+        if (typeModel and bodyPart and clotheType and clotheTexture and gender) then
             exports['sqh_custom']:changeClothesElement(player, player, {typeModel = typeModel, bodyPart = bodyPart, clotheType = clotheType, clotheTexture = clotheTexture, gender = gender})
             outputChatBox('Roupa colocada com sucesso!', player, 136, 201, 115)
         else
