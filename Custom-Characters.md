@@ -62,9 +62,9 @@ addCommandHandler( 'skintone', -- Exemplo: /skintone whi male
     function(_, texture, gender)
         if (texture and gender) then
             exports['sqh_custom']:setSkinTone({texture = texture, gender = gender, player = localPlayer})
-            outputChatBox('Tom de pele colocado com sucesso!', player, 136, 201, 115)
+            outputChatBox('Tom de pele colocado com sucesso!', 136, 201, 115)
         else
-            outputChatBox('Não foi possível trocar o tom de pele! (parâmetro incorreto)', player, 201, 73, 73)
+            outputChatBox('Não foi possível trocar o tom de pele! (parâmetro incorreto)', 201, 73, 73)
         end
     end
 )
