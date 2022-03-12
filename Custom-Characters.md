@@ -1,4 +1,6 @@
 # Links
+- [changeClothesElement](#changeClothesElement) --> 'Altera/seta/remove a roupa de um jogador`
+
 - [newClotheChest](#newClotheChest) --> `Adiciona uma roupa ao baú do jogador`
 - [takeClotheChest](#takeClotheChest) --> `Remove uma roupa do baú do jogador`
 - [createChest](#createChest) --> `Cria um baú/armário de roupas para um jogador`
@@ -16,17 +18,20 @@
 - resetCharacter --> `Deleta o personagem de um jogador da database`
 - loadClothesNearest --> `Carrega as roupas de um jogador para as pessoas próximas`
 
-## newClotheChest
+## changeClothesElement
 **Syntax**
 ```lua
-exports['sqh_custom']:newClotheChest('account / data' accountPlayer, 'string' bodyPart, 'string' clotheType, 'string' or 'number' clotheTexture, 'string' clotheName)
+exports['sqh_custom']:changeClothesElement('ped' theElement, 'element or table' forPlayer, 'table' infos)
 ```
 **Required arguments**
-- _**accountPlayer:**_ Conta do jogador (game account, elementData, external, etc)
-- _**bodyPart:**_ Parte do corpo
-- _**clotheType:**_ Nome da roupa nas pastas de texturas
-- _**clotheTexture:**_ Textura da roupa (nome do arquivo png / jpg / sha256 na pasta da textura)
-- _**clotheName:**_  Nome da roupa
+- _**theElement:**_ Elemento que você irá setar a roupa (player)
+- _**forPlayer:**_ Quem irá ver as roupas desse elemento
+- _**table:**_ Uma tabela que necessita dos seguintes índices:
+-    > **typeModel:** O tipo de roupa que você está mudando ('corp' ou 'default')
+-    > **bodyPart:**  A parte do corpo que a roupa irá ser colocada ('torso', 'legs', 'head', 'feet'...)
+-    > **clotheType** O tipo da roupa que será colocada, ('camisa.padrao')
+-    > **clotheTexture** A textura da roupa que será colocada, ('1.png')
+-    > **gender** O gênero do jogador, ('male' or 'female')
 
 **Example**
 ```css
