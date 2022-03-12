@@ -1,7 +1,7 @@
 # Links
 - [changeClothesElement](#changeClothesElement) --> 'Altera/seta/remove a roupa de um jogador`
+- [setSkinTone](#setSkinTone) --> `Altera o tom de pele de um jogador`
 
-- [newClotheChest](#newClotheChest) --> `Adiciona uma roupa ao baú do jogador`
 - [takeClotheChest](#takeClotheChest) --> `Remove uma roupa do baú do jogador`
 - [createChest](#createChest) --> `Cria um baú/armário de roupas para um jogador`
 - [deleteChest](#deleteChest) --> `Deleta um baú/armário de roupas de um jogador`
@@ -41,7 +41,7 @@ O exemplo abaixo cria um comando que permite o jogador definir uma roupa nele me
 ```lua
 addCommandHandler( 'clothe', -- Exemplo: /clothe default torso camisa.padrao 10.png male
     function(player, _, typeModel, bodyPart, clotheType, clotheTexture,gender)
-        if (bodyPart and clotheType and clotheTexture and clotheName) then
+        if (bodyPart and clotheType and clotheTexture) then
             exports['sqh_custom']:changeClothesElement(player, player, {typeModel = typeModel, bodyPart = bodyPart, clotheType = clotheType, clotheTexture = clotheTexture, gender = gender})
             outputChatBox('Roupa colocada com sucesso!', player, 136, 201, 115)
         else
@@ -51,10 +51,34 @@ addCommandHandler( 'clothe', -- Exemplo: /clothe default torso camisa.padrao 10.
 )
 ```
 
-### takeClotheChest
+### setSkinTone
 **Syntax**
 ```lua
-exports['sqh_custom']:takeClotheChest(accountPlayer, clotheName) -- (accountPlayer: tipo da conta que está salvando na DB, nome da roupa)
+exports['sqh_custom']:setSkinTone('table' infos)
+```
+**Required arguments**
+-  _**table:**_ Uma tabela que necessita dos seguintes índices:
+    - **player:** O jogador que você irá mudar o tom de pele
+    - **texture** A textura do tom de pele que será colocado, ('whi.png')
+    - **gender** O gênero do jogador, ('male' or 'female')
+
+**Example**
+```css
+[CLIENT-SIDE]
+```
+O exemplo abaixo cria um comando que permite o jogador definir uma roupa nele mesmo
+```lua
+
+addCommandHandler( 'skintone', -- Exemplo: /skintone whi male
+    function(_, texture, gender)
+        if (texture and gender) then
+            exports['sqh_custom']:setSkinTone({texture = texture, gender = gender, player = localPlayer})
+            outputChatBox('Tom de pele colocado com sucesso!', player, 136, 201, 115)
+        else
+            outputChatBox('Não foi possível trocar o tom de pele! (parâmetro incorreto)', player, 201, 73, 73)
+        end
+    end
+)
 ```
 
 ### createChest
