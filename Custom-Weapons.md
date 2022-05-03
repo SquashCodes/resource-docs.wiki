@@ -205,6 +205,31 @@ addCommandHandler( 'lixo', -- Exemplo: /lixo 31
 )
 ```
 
+### createNewWeapon
+**Syntax**
+```lua
+exports['sqh_weapons']:createNewWeapon('ped' theElement, 'number' weaponID)
+```
+**Required arguments**
+-  _**theElement:**_ O elemento jogador que irá receber a arma
+-  _**weaponID:**_ O id da arma que você deseja dar para o jogador
+
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que permite o jogador ganhar uma arma
+```lua
+addCommandHandler( 'ganhar', -- Exemplo: /ganhar 31
+    function(player, _, weaponID)
+        if (player and weaponID) then  
+            exports['sqh_weapons']:createNewWeapon(player, tonumber(weaponID))
+            outputChatBox('Você ganhou a arma com sucesso', player, 255, 255, 255)
+        end
+    end
+)
+```
+
 ### playerHasWeapon
 **Syntax**
 ```lua
