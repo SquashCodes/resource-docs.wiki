@@ -40,7 +40,7 @@ addCommandHandler( 'clothe', -- Exemplo: /clothe default torso camisa.padrao 10.
 )
 ```
 
-### setSkinTone
+## setSkinTone
 **Syntax**
 ```lua
 exports['sqh_custom']:setSkinTone('table' infos)
@@ -70,7 +70,7 @@ addCommandHandler( 'skintone', -- Exemplo: /skintone whi male
 )
 ```
 
-### getPlayerGender
+## getPlayerGender
 **Syntax**
 ```lua
 exports['sqh_custom']:getPlayerGender('ped' theElement)
@@ -99,7 +99,7 @@ addCommandHandler( 'gender', -- Exemplo: /gender
 )
 ```
 
-### takeClothesPlayer
+## takeClothesPlayer
 **Syntax**
 ```lua
 exports['sqh_custom']:takeClothesPlayer('ped' theElement, 'string' gender)
@@ -126,7 +126,7 @@ addCommandHandler( 'takeclothes', -- Exemplo: /takeclothes male
 )
 ```
 
-### updateTypeSelected
+## updateTypeSelected
 **Syntax**
 ```lua
 exports['sqh_custom']:updateTypeSelected('ped' theElement, 'string' typeSelect)
@@ -153,7 +153,7 @@ addCommandHandler( 'update', -- Exemplo: /update corp
 )
 ```
 
-### resetCharacter
+## resetCharacter
 **Syntax**
 ```lua
 exports['sqh_custom']:resetCharacter('ped' theElement)
@@ -179,7 +179,7 @@ addCommandHandler( 'reset', -- Exemplo: /reset
 )
 ```
 
-### showCreatePerson
+## showCreatePerson
 **Syntax**
 ```lua
 exports['sqh_custom']:showCreatePerson('ped' theElement)
@@ -205,7 +205,7 @@ addCommandHandler( 'showcreate', -- Exemplo: /showcreate
 )
 ```
 
-### loadClothesElement
+## loadClothesElement
 **Syntax**
 ```lua
 exports['sqh_custom']:showCreatePerson('ped' theElement, 'element or table' forPlayer, forceTypeModel)
