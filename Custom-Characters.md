@@ -129,7 +129,7 @@ addCommandHandler( 'takeclothes', -- Exemplo: /takeclothes male
 ## updateTypeSelected
 **Syntax**
 ```lua
-exports['sqh_custom']:updateTypeSelected('ped' theElement, 'string' typeSelect)
+exports['sqh_custom']:updateTypeSelected('ped' theElement, 'string' typeSelect, skinUpdate)
 ```
 **Required arguments**
 -  _**theElement:**_ O jogador que você quer atualizar o tipo de roupa 
