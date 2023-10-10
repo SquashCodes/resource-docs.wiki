@@ -135,6 +135,10 @@ exports['sqh_custom']:updateTypeSelected('ped' theElement, 'string' typeSelect)
 -  _**theElement:**_ O jogador que você quer atualizar o tipo de roupa 
 -  _**typeSelect:**_ O tipo para qual você quer mudar as roupas do player ('corp' ou 'default')
 
+**Optional arguments**
+-  _**skinUpdate:**_ O id da skin que deverá ser definido na database
+
+
 **Example**
 ```css
 [SERVER-SIDE]
