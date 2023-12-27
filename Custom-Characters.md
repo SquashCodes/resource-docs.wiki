@@ -6,6 +6,10 @@
 - [updateTypeSelected](#updateTypeSelected) --> `Troca o tipo de roupas escolhida entre corp ou roupas normais`
 - [resetCharacter](#resetCharacter) --> `Reseta a conta de um jogador para ele criar um novo personagem`
 - [loadClothesElement](#loadClothesElement) --> `Carrega todas as roupas do jogador`
+- [showCreatePerson](#showCreatePerson) --> `Carrega as roupas caso o jogador já tenha criado um personagem, se não, carrega o painel de criação`
+- [getPlayerClothes](#getPlayerClothes) --> `Retorna as roupas do jogador`
+- [setClothesPed](#setClothesPed) --> `Define roupas para um ped`
+- [setSkintonePed](#setSkintonePed) --> `Define o tom de pele de um ped`
 
 ## changeClothesElement
 **Syntax**
@@ -232,6 +236,35 @@ addCommandHandler( 'loadclothes', -- Exemplo: /loadclothes
         if (player) then
             exports['sqh_custom']:loadClothesElement(player, player)
             outputChatBox('Você carregou as roupas do player', player, 136, 201, 115)
+        else
+            outputChatBox('Não foi possível chamar a função! (parâmetro incorreto)', player, 201, 73, 73)
+        end
+    end
+)
+```
+
+## getPlayerClothes
+**Syntax**
+```lua
+exports['sqh_custom']:getPlayerClothes('player' theElement, 'string' typeClothes)
+```
+**Required arguments**
+-  _**theElement:**_ O jogador que você quer retornar as roupas
+
+**Optional arguments**
+-  _**typeClothes:**_ Caso você queira retornar uma roupa especifica como de ('corp', 'default', 'tattos' ou 'faceshared')
+
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que irá retornar as roupas do jogador no debugscript
+```lua
+addCommandHandler( 'retornarroupas', -- Exemplo: /retornarroupas
+    function(player, _)
+        if (player) then
+            local roupas = exports['sqh_custom']:getPlayerClothes(player, 'default')
+            iprint(roupas)
         else
             outputChatBox('Não foi possível chamar a função! (parâmetro incorreto)', player, 201, 73, 73)
         end
