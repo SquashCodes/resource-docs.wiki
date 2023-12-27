@@ -271,3 +271,69 @@ addCommandHandler( 'retornarroupas', -- Exemplo: /retornarroupas
     end
 )
 ```
+
+## setClothesPed
+**Syntax**
+```lua
+exports['sqh_custom']:setClothesPed('ped' theElement, 'table' typeClothes)
+```
+**Required arguments**
+-  _**theElement:**_ Elemento que você irá setar a roupa (ped)
+-  _**typeClothes:**_ Uma tabela que necessita dos seguintes índices:
+    - **typeModel:** O tipo de roupa que você está mudando ('corp' ou 'default')
+    - **bodyPart:**  A parte do corpo que a roupa irá ser colocada ('torso', 'legs', 'head', 'feet'...)
+    - **clotheType** O tipo da roupa que será colocada, ('camisa.padrao')
+    - **clotheTexture** A textura da roupa que será colocada, ('1.png')
+    - **gender** O gênero do jogador, ('male' or 'female')
+
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que irá criar um ped e setar uma bermuda nele
+```lua
+addCommandHandler( 'criarped', -- Exemplo: /criarped
+    function(player, _)
+        if (player) then
+            local x, y, z  = getElementPosition(player)
+            local ped = createPed(1, x, y, z)
+            exports['sqh_custom']:setClothesPed(ped, {typeModel = "default", bodyPart = "legs", clotheType = "pati.bermuda", clotheTexture = "1.png", gender = "male"})
+        else
+            outputChatBox('Não foi possível chamar a função! (parâmetro incorreto)', player, 201, 73, 73)
+        end
+    end
+)
+```
+
+
+## setSkintonePed
+**Syntax**
+```lua
+exports['sqh_custom']:setSkintonePed('ped' theElement, 'table' infos)
+```
+**Required arguments**
+-  _**theElement:**_ O elemento 'ped' que irá receber o tom de pele
+-  _**table:**_ Uma tabela que necessita dos seguintes índices:
+    - **texture** A textura do tom de pele que será colocado, ('whi.png')
+    - **gender** O gênero do ped, ('male' or 'female')
+
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que cria um elemento ped e altera o tom de pele dele
+```lua
+
+addCommandHandler( 'criarped', -- Exemplo: /criarped whi male
+    function(plaeyr, _, texture, gender)
+        if (texture and gender) then
+            local x, y, z  = getElementPosition(player)
+            local ped = createPed(1, x, y, z)
+            exports['sqh_custom']:setSkintonePed(ped, {texture = texture, gender = gender})
+            outputChatBox('Tom de pele colocado com sucesso!', 136, 201, 115)
+        else
+            outputChatBox('Não foi possível trocar o tom de pele! (parâmetro incorreto)', 201, 73, 73)
+        end
+    end
+)
+```
