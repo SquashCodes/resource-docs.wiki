@@ -88,8 +88,32 @@ addCommandHandler( 'addsaldo', -- Exemplo: /addsaldo 1 5000
 )
 ```
 
+## setGroupBalance
+**Syntax**
+```lua
+exports['sqh_groups']:setGroupBalance('number' groupID, 'number' value)
+```
+**Required arguments**
+-  _**groupID:**_ O id do grupo que irá receber o dinheiro
+-  _**value:**_ A quantidade de dinheiro que o grupo terá agora
 
-
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que irá setar o dinheiro do grupo especifico para 10000
+```lua
+addCommandHandler( 'setsaldo', -- Exemplo: /setsaldo 1 10000
+    function(player, _, groupID, value)
+        if (player) then
+            exports['sqh_groups']:setGroupBalance(tonumber(groupID), tonumber(value))
+            outputChatBox('Dinheiro setado corretamente', player, 201, 73, 73)
+        else
+            outputChatBox('Não foi possível chamar a função! (parâmetro incorreto)', player, 201, 73, 73)
+        end
+    end
+)
+```
 
 
 
