@@ -115,6 +115,33 @@ addCommandHandler( 'setsaldo', -- Exemplo: /setsaldo 1 10000
 )
 ```
 
+## removeGroupBalance
+**Syntax**
+```lua
+exports['sqh_groups']:removeGroupBalance('number' groupID, 'number' value)
+```
+**Required arguments**
+-  _**groupID:**_ O id do grupo que irá receber o dinheiro
+-  _**value:**_ A quantidade de dinheiro que será retirado do cofre do grupo
+
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que irá retirar 2500 do cofre do grupo
+```lua
+addCommandHandler( 'remsaldo', -- Exemplo: /remsaldo 1 2500
+    function(player, _, groupID, value)
+        if (player) then
+            exports['sqh_groups']:removeGroupBalance(tonumber(groupID), tonumber(value))
+            outputChatBox('Dinheiro removido corretamente', player, 201, 73, 73)
+        else
+            outputChatBox('Não foi possível chamar a função! (parâmetro incorreto)', player, 201, 73, 73)
+        end
+    end
+)
+```
+
 
 
 
