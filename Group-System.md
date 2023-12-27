@@ -14,8 +14,9 @@
 - [verifyGroup](#verifyGroup) --> `Verifica um grupo específico`
 - [addPlayerToGroup](#addPlayerToGroup) --> `Adicionar um jogador diretamente no grupo`
 - [removePlayerFromGroup](#removePlayerFromGroup) --> `Remove um jogador diretamente do grupo`
-
-
+- [editGroupInfo](#editGroupInfo) --> `Edita informações específicas do grupo`
+- [playerHasPermission](#playerHasPermission) --> `Verifica se o jogador tem uma permissão específica do grupo`
+- [getPlayerGroups](#getPlayerGroups) --> `Retorna todos os grupos de um jogador específico`
 
 ## getGroups
 **Syntax**
@@ -427,34 +428,89 @@ addCommandHandler( 'sairgrupo', -- Exemplo: /sairgrupo 1
     end
 )
 ```
-
-
-
-## dada
+## editGroupInfo
 **Syntax**
 ```lua
-exports['sqh_groups']:getGroups('player' theElement, 'string' typeClothes)
+exports['sqh_groups']:editGroupInfo('number' groupID, 'string' info, 'string/boolean/number' value)
 ```
 **Required arguments**
--  _**theElement:**_ O jogador que você quer retornar as roupas
-
-**Optional arguments**
--  _**typeClothes:**_ Caso você queira retornar uma roupa especifica como de ('corp', 'default', 'tattos' ou 'faceshared')
-
-**Returns**
-- Retorna uma tabela contendo as roupas do jogador
+-  _**groupID:**_ O id do grupo que será modificado
+-  _**info:**_ O tipo de modificação que será feita (nameGroup / membersLimit / descriptionGroup / visibilityGroup)
+-  _**value:**_ Novo valor da info
 
 **Example**
 ```css
 [SERVER-SIDE]
 ```
-O exemplo abaixo cria um comando que irá retornar as roupas do jogador no debugscript
+O exemplo abaixo cria um comando que vai mudar a descrição do grupo 1 para "olá"
 ```lua
-addCommandHandler( 'retornarroupas', -- Exemplo: /retornarroupas
+addCommandHandler( 'mudarinfo', -- Exemplo: /mudarinfo 1 descriptionGroup olá
+    function(player, _, groupID, info, value)
+        if (player) then
+            exports['sqh_groups']:editGroupInfo(groupID, info, value)
+            outputChatBox('Grupo editado corretamente', player, 201, 73, 73)
+        else
+            outputChatBox('Não foi possível chamar a função! (parâmetro incorreto)', player, 201, 73, 73)
+        end
+    end
+)
+```
+## playerHasPermission
+**Syntax**
+```lua
+exports['sqh_groups']:playerHasPermission('player' theElement, 'number' groupID, 'string' permissionName)
+```
+**Required arguments**
+-  _**theElement:**_ O jogador que você deseja verificar se tem tal permissão
+-  _**groupID:**_ O id do grupo que você quer verificar se tem tal permissão
+-  _**permissionName:**_ O nome da permissão que você quer verificar (accessCalendar, accessChat, manageRoles...)
+
+**Returns**
+- Retorna true caso o jogador tenha a permissão, false caso não tenha
+
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que verifica se o jogador tem a permissão para acessar o calendário
+```lua
+addCommandHandler( 'verperm', -- Exemplo: /verperm 1 accessCalendar
+    function(player, _, groupID, permission)
+        if (player) then
+            if (exports['sqh_groups']:playerHasPermission(player, groupID, permission)) then 
+                outputChatBox('Você possui permissão', player, 201, 73, 73)
+            else 
+                outputChatBox('Você não possui permissão', player, 201, 73, 73)
+            end
+        else
+            outputChatBox('Não foi possível chamar a função! (parâmetro incorreto)', player, 201, 73, 73)
+        end
+    end
+)
+```
+
+## getPlayerGroups
+**Syntax**
+```lua
+exports['sqh_groups']:getPlayerGroups('player' theElement)
+```
+**Required arguments**
+-  _**theElement:**_ O jogador que você quer retornar todos os grupos
+
+**Returns**
+- Retorna uma tabela contendo os grupos que o jogador está
+
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que irá retornar os grupos do jogador no debugscript
+```lua
+addCommandHandler( 'retornargrupos', -- Exemplo: /retornargrupos
     function(player, _)
         if (player) then
-            local roupas = exports['sqh_custom']:getPlayerClothes(player, 'default')
-            iprint(roupas)
+            local grupos = exports['sqh_groups']:getPlayerGroups(player)
+            iprint(grupos)
         else
             outputChatBox('Não foi possível chamar a função! (parâmetro incorreto)', player, 201, 73, 73)
         end
