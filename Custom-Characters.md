@@ -1,5 +1,5 @@
 # Links
-- [changeClothesElement](#changeClothesElement) --> 'Altera/seta/remove a roupa de um jogador`
+- [changeClothesElement](#changeClothesElement) --> `Altera/seta/remove a roupa de um jogador`
 - [setSkinTone](#setSkinTone) --> `Altera o tom de pele de um jogador`
 - [getPlayerGender](#getPlayerGender) --> `Retorna o gênero de um jogador`
 - [takeClothesPlayer](#takeClothesPlayer) --> `Retira todas as roupas do jogador (somente do corpo, não retira da DB!)`
