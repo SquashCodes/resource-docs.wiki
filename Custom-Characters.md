@@ -254,6 +254,9 @@ exports['sqh_custom']:getPlayerClothes('player' theElement, 'string' typeClothes
 **Optional arguments**
 -  _**typeClothes:**_ Caso você queira retornar uma roupa especifica como de ('corp', 'default', 'tattos' ou 'faceshared')
 
+**Returns**
+- Retorna uma tabela contendo as roupas do jogador
+
 **Example**
 ```css
 [SERVER-SIDE]
