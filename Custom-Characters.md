@@ -278,10 +278,11 @@ addCommandHandler( 'retornarroupas', -- Exemplo: /retornarroupas
 ## setClothesPed
 **Syntax**
 ```lua
-exports['sqh_custom']:setClothesPed('ped' theElement, 'table' typeClothes)
+exports['sqh_custom']:setClothesPed('ped' theElement, 'element or table' forPlayer, 'table' typeClothes)
 ```
 **Required arguments**
 -  _**theElement:**_ Elemento que você irá setar a roupa (ped)
+-  _**forPlayer:**_ O elemento 'player' que irá visualizar as roupas do ped
 -  _**typeClothes:**_ Uma tabela que necessita dos seguintes índices:
     - **typeModel:** O tipo de roupa que você está mudando ('corp' ou 'default')
     - **bodyPart:**  A parte do corpo que a roupa irá ser colocada ('torso', 'legs', 'head', 'feet'...)
@@ -312,10 +313,11 @@ addCommandHandler( 'criarped', -- Exemplo: /criarped
 ## setSkintonePed
 **Syntax**
 ```lua
-exports['sqh_custom']:setSkintonePed('ped' theElement, 'table' infos)
+exports['sqh_custom']:setSkintonePed('ped' theElement, 'element or table' forPlayer, 'table' infos)
 ```
 **Required arguments**
 -  _**theElement:**_ O elemento 'ped' que irá receber o tom de pele
+-  _**forPlayer:**_ O elemento 'player' que irá visualizar as roupas do ped
 -  _**table:**_ Uma tabela que necessita dos seguintes índices:
     - **texture** A textura do tom de pele que será colocado, ('whi.png')
     - **gender** O gênero do ped, ('male' or 'female')
