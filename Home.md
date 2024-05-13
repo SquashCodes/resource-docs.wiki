@@ -17,3 +17,4 @@
 - [Custom Weapons [sqh_weapons]](https://github.com/SquashCodes/resource-docs/wiki/Custom-Weapons)
 - [Accounts [sqh_accounts]](https://github.com/SquashCodes/resource-docs/wiki/Accounts)
 - [Inventory [sqh_inventory]](https://github.com/SquashCodes/resource-docs/wiki/Inventory)
+- [Group System [sqh_groups]](https://github.com/SquashCodes/resource-docs/wiki/Group-System)
