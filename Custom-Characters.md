@@ -301,7 +301,7 @@ addCommandHandler( 'criarped', -- Exemplo: /criarped
         if (player) then
             local x, y, z  = getElementPosition(player)
             local ped = createPed(1, x, y, z)
-            exports['sqh_custom']:setClothesPed(ped, {typeModel = "default", bodyPart = "legs", clotheType = "pati.bermuda", clotheTexture = "1.png", gender = "male"})
+            exports['sqh_custom']:setClothesPed(ped, player, {typeModel = "default", bodyPart = "legs", clotheType = "pati.bermuda", clotheTexture = "1.png", gender = "male"})
         else
             outputChatBox('Não foi possível chamar a função! (parâmetro incorreto)', player, 201, 73, 73)
         end
@@ -330,11 +330,11 @@ O exemplo abaixo cria um comando que cria um elemento ped e altera o tom de pele
 ```lua
 
 addCommandHandler( 'criarped', -- Exemplo: /criarped whi male
-    function(plaeyr, _, texture, gender)
+    function(player, _, texture, gender)
         if (texture and gender) then
             local x, y, z  = getElementPosition(player)
             local ped = createPed(1, x, y, z)
-            exports['sqh_custom']:setSkintonePed(ped, {texture = texture, gender = gender})
+            exports['sqh_custom']:setSkintonePed(ped, player, {texture = texture, gender = gender})
             outputChatBox('Tom de pele colocado com sucesso!', 136, 201, 115)
         else
             outputChatBox('Não foi possível trocar o tom de pele! (parâmetro incorreto)', 201, 73, 73)
