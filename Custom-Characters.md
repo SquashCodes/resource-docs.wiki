@@ -276,7 +276,7 @@ addCommandHandler( 'retornarroupas', -- Exemplo: /retornarroupas
 )
 ```
 
-## getAccontClothes
+## getAccountClothes
 **Syntax**
 ```lua
 exports['sqh_custom']:getAccountClothes('account' string, 'string' typeClothes)
