@@ -7,6 +7,7 @@
 - [resetCharacter](#resetCharacter) --> `Reseta a conta de um jogador para ele criar um novo personagem`
 - [loadClothesElement](#loadClothesElement) --> `Carrega todas as roupas do jogador`
 - [showCreatePerson](#showCreatePerson) --> `Carrega as roupas caso o jogador já tenha criado um personagem, se não, carrega o painel de criação`
+- [getAccountClothes](#getAccountClothes) --> `Retorna as roupas de uma conta`
 - [getPlayerClothes](#getPlayerClothes) --> `Retorna as roupas do jogador`
 - [setClothesPed](#setClothesPed) --> `Define roupas para um ped`
 - [setSkintonePed](#setSkintonePed) --> `Define o tom de pele de um ped`
@@ -267,6 +268,38 @@ addCommandHandler( 'retornarroupas', -- Exemplo: /retornarroupas
     function(player, _)
         if (player) then
             local roupas = exports['sqh_custom']:getPlayerClothes(player, 'default')
+            iprint(roupas)
+        else
+            outputChatBox('Não foi possível chamar a função! (parâmetro incorreto)', player, 201, 73, 73)
+        end
+    end
+)
+```
+
+## getAccontClothes
+**Syntax**
+```lua
+exports['sqh_custom']:getAccountClothes('account' string, 'string' typeClothes)
+```
+**Required arguments**
+-  _**account:**_ A conta que você deseja retornar as roupas
+
+**Optional arguments**
+-  _**typeClothes:**_ Caso você queira retornar uma roupa especifica como de ('corp', 'default', 'tattos' ou 'faceshared')
+
+**Returns**
+- Retorna uma tabela contendo as roupas do jogador
+
+**Example**
+```css
+[SERVER-SIDE]
+```
+O exemplo abaixo cria um comando que irá retornar as roupas do jogador no debugscript
+```lua
+addCommandHandler( 'retornarroupas', -- Exemplo: /retornarroupas Joao
+    function(player, _, account)
+        if (player) then
+            local roupas = exports['sqh_custom']:getAccountClothes(account, 'default')
             iprint(roupas)
         else
             outputChatBox('Não foi possível chamar a função! (parâmetro incorreto)', player, 201, 73, 73)
